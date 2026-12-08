@@ -815,22 +815,22 @@ window.ATLAS_CONFIG = {
       visible: true, opacity: 0.3,
       nameField: "Name",
         classes: [
-          { label: "Apartment, developing", values: ["Apartment,Developing"], fill: [255,255,0], hatch: [[120,0,0], 1.5, 5, "cross"], inner: [110,110,110,1] },
-          { label: "Apartment, existing", values: ["Apartment,Existing"], fill: [255,255,28] },
-          { label: "Apartment, planned", values: ["Apartment,Planned"], fill: [120,0,0], hatch: [[255,211,127], 3, 8], inner: [110,110,110,1] },
-          { label: "Condo, developing", values: ["Condo,Developing"], fill: [56,168,0] },
-          { label: "Single-family, existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
-          { label: "Subdivision / townhome, developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
+          { label: "Apartment, Developing", values: ["Apartment,Developing"], fill: [255,255,0], hatch: [[120,0,0], 1.5, 5, "cross"], inner: [110,110,110,1] },
+          { label: "Apartment, Existing", values: ["Apartment,Existing"], fill: [255,255,28] },
+          { label: "Apartment, Planned", values: ["Apartment,Planned"], fill: [120,0,0], hatch: [[255,211,127], 3, 8], inner: [110,110,110,1] },
+          { label: "Condo, Developing", values: ["Condo,Developing"], fill: [56,168,0] },
+          { label: "Single-family, Existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
+          { label: "Subdivision / townhome, Developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
           { label: "Industrial / commercial", values: ["Industrial,Developing","Industrial,Existing","Industrial,Planned","Commercial,<Null>","Commercial,Developing","Commercial,Existing","Commercial,Planned"], fill: [71,60,39] },
           { label: "Institutional", values: ["Institutional,Developing","Institutional,Existing","Institutional,Planned"], fill: [92,31,150] },
           { label: "Park", values: ["Park,Existing","Park,Developing","Park,Planned"], fill: [255,255,255], pattern: "park" },
-          { label: "School, existing", values: ["School,Existing"], fill: [255,0,197] },
-          { label: "School, planned", values: ["School,Planned"], fill: [255,190,232], hatch: [[255,0,197], 3, 8] },
-          { label: "Senior multifamily, existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
-          { label: "Subdivision / condo / townhome, planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
-          { label: "Senior single-family, existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
-          { label: "Senior multifamily, planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
-          { label: "Senior single-family, planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
+          { label: "School, Existing", values: ["School,Existing"], fill: [255,0,197] },
+          { label: "School, Planned", values: ["School,Planned"], fill: [255,190,232], hatch: [[255,0,197], 3, 8] },
+          { label: "Senior multifamily, Existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
+          { label: "Subdivision / condo / townhome, Planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
+          { label: "Senior single-family, Existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
+          { label: "Senior multifamily, Planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
+          { label: "Senior single-family, Planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
           { label: "Landmark", values: ["Landmark"], fill: [255,210,96], outline: "landmark" }
         ],
         patterns: {
@@ -1117,7 +1117,7 @@ require([
   });
 
   /* ---------------- Layer list: Show (switch) + Select (pointer) + legend ---------------- */
-  LAY.forEach((L) => { L.selectable = false; }); // nothing selectable on load; one layer at a time
+  LAY.forEach((L) => { L.selectable = false; L.manualOn = L.visible; }); // nothing selectable on load; one layer at a time
   const chev = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
   const ptr = '<svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg>';
   const sw = (fill, line, w) => '<i style="background:' + fill + ";border:" + Math.max(1.5, Math.min(w || 1.5, 3)) + "px solid " + line + '"></i>';
@@ -1144,15 +1144,20 @@ require([
   ).join("");
   $("layerList").addEventListener("change", (e) => {
     const L = LAY[+e.target.dataset.i];
-    if (L) L.layer.visible = e.target.checked;
+    if (L) { L.layer.visible = e.target.checked; L.manualOn = e.target.checked; }
   });
   $("layerList").addEventListener("click", (e) => {
     const sel = e.target.closest("[data-sel]");
     if (sel) {
       const L = LAY[+sel.dataset.sel];
       const turnOn = !L.selectable;
-      LAY.forEach((o) => { o.selectable = false; });
+      LAY.forEach((o) => {
+        if (o.selectable && o !== L && !o.manualOn) o.layer.visible = false;
+        o.selectable = false;
+      });
       L.selectable = turnOn;
+      if (turnOn) L.layer.visible = true;
+      else if (!L.manualOn) L.layer.visible = false;
       $("layerList").querySelectorAll("[data-sel]").forEach((b) => {
         const on = LAY[+b.dataset.sel].selectable;
         b.classList.toggle("on", on);
