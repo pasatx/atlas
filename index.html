@@ -753,7 +753,7 @@ window.ATLAS_CONFIG = {
   // Layers, listed top of the map first. "card" picks the info-card design.
   layers: [
     {
-      key: "district", chip: "District", noSelect: true, title: "District boundary", short: "District", card: "district",
+      key: "district", chip: "District", noSelect: true, title: "District Boundary", short: "District", card: "district",
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/7",
       visible: true, opacity: 1,
       style: { fill: [0, 0, 0, 0], outline: [255, 255, 0, 1], width: 5.003 },
@@ -762,7 +762,7 @@ window.ATLAS_CONFIG = {
       replaceText: { "College Station": "Sample" }
     },
     {
-      key: "elementary", chip: "ES", title: "Elementary school zones", short: "Elementary school zone", card: "zone", level: "Elementary",
+      key: "elementary", chip: "ES", title: "Elementary School Zones", short: "Elementary School Zone", card: "zone", level: "Elementary",
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/3",
       visible: false, opacity: 1,
       style: { fill: [247, 252, 182, 0], outline: [0, 0, 0, 1], width: 3 },
@@ -770,7 +770,7 @@ window.ATLAS_CONFIG = {
       nameField: "ESAZ_2526", nameSuffix: " Elementary", currentField: "geoEE5", prefix: "totEE5"
     },
     {
-      key: "middle", chip: "MS", title: "Middle school zones", short: "Middle school zone", card: "zone", level: "Middle School",
+      key: "middle", chip: "MS", title: "Middle School Zones", short: "Middle School Zone", card: "zone", level: "Middle School",
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/4",
       visible: false, opacity: 1,
       style: { fill: [247, 252, 182, 0], outline: [2, 82, 201, 1], width: 4.5 },
@@ -778,14 +778,14 @@ window.ATLAS_CONFIG = {
       nameField: "MSAZ_2526", nameSuffix: " Middle School", currentField: "geo68", prefix: "tot68"
     },
     {
-      key: "high", chip: "HS", title: "High school zones", short: "High school zone", card: "zone", level: "High School",
+      key: "high", chip: "HS", title: "High School Zones", short: "High School Zone", card: "zone", level: "High School",
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/5",
       visible: false, opacity: 1,
       style: { fill: [0, 0, 0, 0], outline: [118, 14, 156, 1], width: 4.5 },
       nameField: "HSAZ_2526", nameSuffix: " High School", currentField: "geo912", prefix: "tot912"
     },
     {
-      key: "planning", chip: "PU", title: "Planning units", short: "Planning unit", card: "planning",
+      key: "planning", chip: "PU", title: "Planning Units", short: "Planning Unit", card: "planning",
       url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/6",
       visible: false, opacity: 1,
       style: { fill: [0, 0, 0, 0], outline: [230, 0, 0, 1], width: 2.25 },
@@ -819,18 +819,18 @@ window.ATLAS_CONFIG = {
           { label: "Apartment, Existing", values: ["Apartment,Existing"], fill: [255,255,28] },
           { label: "Apartment, Planned", values: ["Apartment,Planned"], fill: [120,0,0], hatch: [[255,211,127], 3, 8], inner: [110,110,110,1] },
           { label: "Condo, Developing", values: ["Condo,Developing"], fill: [56,168,0] },
-          { label: "Single-family, Existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
-          { label: "Subdivision / townhome, Developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
-          { label: "Industrial / commercial", values: ["Industrial,Developing","Industrial,Existing","Industrial,Planned","Commercial,<Null>","Commercial,Developing","Commercial,Existing","Commercial,Planned"], fill: [71,60,39] },
+          { label: "Single-Family, Existing", values: ["RV,Existing","Condo,Existing","MHC,Existing","Subdivision,Existing","Townhome,Existing"], fill: [13,110,255] },
+          { label: "Subdivision / Townhome, Developing", values: ["Subdivision,Developing","Townhome,Developing"], fill: [56,168,0] },
+          { label: "Industrial / Commercial", values: ["Industrial,Developing","Industrial,Existing","Industrial,Planned","Commercial,<Null>","Commercial,Developing","Commercial,Existing","Commercial,Planned"], fill: [71,60,39] },
           { label: "Institutional", values: ["Institutional,Developing","Institutional,Existing","Institutional,Planned"], fill: [92,31,150] },
           { label: "Park", values: ["Park,Existing","Park,Developing","Park,Planned"], fill: [255,255,255], pattern: "park" },
           { label: "School, Existing", values: ["School,Existing"], fill: [255,0,197] },
           { label: "School, Planned", values: ["School,Planned"], fill: [255,190,232], hatch: [[255,0,197], 3, 8] },
-          { label: "Senior multifamily, Existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
-          { label: "Subdivision / condo / townhome, Planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
-          { label: "Senior single-family, Existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
-          { label: "Senior multifamily, Planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
-          { label: "Senior single-family, Planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
+          { label: "Senior Multifamily, Existing", values: ["Senior MF,Existing"], fill: [255,255,0], outline: "senior" },
+          { label: "Subdivision / Condo / Townhome, Planned", values: ["Subdivision,Planned","Condo,Planned","Townhome,Planned"], fill: [230,152,0] },
+          { label: "Senior Single-Family, Existing", values: ["Senior SF,Existing"], fill: [0,112,255], outline: "senior" },
+          { label: "Senior Multifamily, Planned", values: ["Senior MF,Planned"], fill: [255,255,0], outline: "senior" },
+          { label: "Senior Single-Family, Planned", values: ["Senior SF,Planned"], fill: [230,152,0], outline: "senior" },
           { label: "Landmark", values: ["Landmark"], fill: [255,210,96], outline: "landmark" }
         ],
         patterns: {
@@ -1314,7 +1314,7 @@ require([
     const rows = CHIP_ORDER.filter((k) => byKey[k]).map((k) => {
       const L = byKey[k];
       const h = state.hits.find((x) => x.L.key === k);
-      const nice = { planning: "Planning unit", elementary: "Elementary", middle: "Middle school", high: "High school", developments: "Development", parcels: "Parcel", municipalities: "City", floodplain: "Floodplain", district: "District" }[k] || L.short;
+      const nice = { planning: "Planning Unit", elementary: "Elementary", middle: "Middle School", high: "High School", developments: "Development", parcels: "Parcel", municipalities: "City", floodplain: "Floodplain", district: "District" }[k] || L.short;
       if (h) return '<button data-k="' + k + '"><span class="wl">' + esc(nice) + '</span><span class="wv">' + esc(k === "parcels" ? (h.attrs.ADDRESS || nameOf(L, h.attrs)) : nameOf(L, h.attrs)) + '</span><span class="go">›</span></button>';
       const none = { municipalities: "Outside city limits", floodplain: "Not in a mapped floodplain", developments: "None", parcels: "None", district: "Outside the district" }[k] || "None";
       return '<div class="none"><b>' + esc(nice) + "</b><span>" + esc(none) + "</span></div>";
@@ -1430,17 +1430,17 @@ require([
     const values = YEARS.map((yy) => a[L.prefix + yy]);
     return head(L.short, nameOf(L, a)) +
       section("Current Resident Students vs Capacity", [["Current Resident Students", fmt(cur)], ["Building Capacity", fmt(cap)]]) +
-      projectionBlock([{ label: "Projected resident students", color: SERIES_COLORS.Elementary, values: values }], has(cap) ? cap : null, ["Projected Resident Students"]);
+      projectionBlock([{ label: "Projected Resident Students", color: SERIES_COLORS.Elementary, values: values }], has(cap) ? cap : null, ["Projected Resident Students"]);
   }
 
-  // Planning unit
+  // Planning Unit
   function cardPlanning(L, a) {
     const series = [
       { label: "Elementary", color: SERIES_COLORS.Elementary, values: YEARS.map((yy) => a["totEE5" + yy]) },
       { label: "Middle", color: SERIES_COLORS.Middle, values: YEARS.map((yy) => a["tot68" + yy]) },
       { label: "High", color: SERIES_COLORS.High, values: YEARS.map((yy) => a["tot912" + yy]) }
     ];
-    return head("Planning unit", nameOf(L, a)) +
+    return head("Planning Unit", nameOf(L, a)) +
       section("Zone Assignments", [["Elementary", a.ESAZ_2526, true], ["Middle School", a.MSAZ_2526, true], ["High School", a.HSAZ_2526, true]]) +
       section("Current Resident Students", [["Elementary (K-5)", fmt(a.geoEE5)], ["Middle School (6-8)", fmt(a.geo68)], ["High School (9-12)", fmt(a.geo912)]]) +
       projectionBlock(series, null, ["Elem.", "Mid.", "HS"]);
