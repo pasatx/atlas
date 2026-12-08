@@ -753,12 +753,61 @@ window.ATLAS_CONFIG = {
   // Layers, listed top of the map first. "card" picks the info-card design.
   layers: [
     {
-      key: "parcels", chip: "Parcel", title: "Parcels", short: "Parcel", card: "parcel",
-      url: "https://gis.cstx.gov/csgis/rest/services/IT_GIS/CollegeStationInteractiveMap/MapServer/16",
-      visible: true, opacity: 0.95, minScale: 15000,
-      style: { fill: [130, 130, 130, 0], outline: [255, 255, 255, 1], width: 0.563 },
-      labels: { field: "prop_id_text", color: [230, 0, 0, 1], halo: [255, 255, 255, 1], haloSize: 1, size: 10, bold: true },
-      nameField: "PROP_ID", namePrefix: "Parcel "
+      key: "district", chip: "District", noSelect: true, title: "District boundary", short: "District", card: "district",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/7",
+      visible: true, opacity: 1,
+      style: { fill: [0, 0, 0, 0], outline: [255, 255, 0, 1], width: 5.003 },
+      nameField: "NAME",
+      displayName: "Sample ISD", // sample data: show a generic name
+      replaceText: { "College Station": "Sample" }
+    },
+    {
+      key: "elementary", chip: "ES", title: "Elementary school zones", short: "Elementary school zone", card: "zone", level: "Elementary",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/3",
+      visible: false, opacity: 1,
+      style: { fill: [247, 252, 182, 0], outline: [0, 0, 0, 1], width: 3 },
+      labels: { field: "ESAZ_2526", suffix: " ES", minScale: 68696, color: [28, 28, 28, 1], halo: [255, 255, 255, 1], haloSize: 2.25, size: 10.5, bold: true },
+      nameField: "ESAZ_2526", nameSuffix: " Elementary", currentField: "geoEE5", prefix: "totEE5"
+    },
+    {
+      key: "middle", chip: "MS", title: "Middle school zones", short: "Middle school zone", card: "zone", level: "Middle School",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/4",
+      visible: false, opacity: 1,
+      style: { fill: [247, 252, 182, 0], outline: [2, 82, 201, 1], width: 4.5 },
+      labels: { field: "MSAZ_2526", suffix: " MS", minScale: 72334, color: [28, 28, 28, 1], halo: [255, 255, 255, 1], haloSize: 2.25, size: 10.5, bold: true },
+      nameField: "MSAZ_2526", nameSuffix: " Middle School", currentField: "geo68", prefix: "tot68"
+    },
+    {
+      key: "high", chip: "HS", title: "High school zones", short: "High school zone", card: "zone", level: "High School",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/5",
+      visible: false, opacity: 1,
+      style: { fill: [0, 0, 0, 0], outline: [118, 14, 156, 1], width: 4.5 },
+      nameField: "HSAZ_2526", nameSuffix: " High School", currentField: "geo912", prefix: "tot912"
+    },
+    {
+      key: "planning", chip: "PU", title: "Planning units", short: "Planning unit", card: "planning",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/6",
+      visible: false, opacity: 1,
+      style: { fill: [0, 0, 0, 0], outline: [230, 0, 0, 1], width: 2.25 },
+      labels: { field: "PU", color: [255, 255, 255, 1], halo: [230, 0, 0, 1], haloSize: 1.75, size: 10, bold: true },
+      nameField: "PU", namePrefix: "Planning Unit "
+    },
+    {
+      key: "municipalities", chip: "City", title: "Municipalities", short: "Municipality", card: "municipality",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/PASA_Atlas_Layers/FeatureServer/1",
+      visible: false, opacity: 0.75,
+      style: { fill: [0, 0, 0, 0], outline: [153, 93, 34, 1], width: 2.752 },
+      labels: { field: "Label", minScale: 35967, color: [153, 93, 34, 1], halo: [255, 255, 255, 1], haloSize: 1.125, size: 11.25, bold: true },
+      nameField: "Label",
+      privateFields: ["Notes", "Id", "Updated"]
+    },
+    {
+      key: "floodplain", chip: "Flood", noSelect: true, title: "Floodplain", short: "Floodplain", card: "floodplain",
+      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/PASA_Atlas_Layers/FeatureServer/0",
+      visible: false, opacity: 0.68,
+      unique: { field: "FloodSumma", outline: [28, 28, 28, 0.25], width: 0.75,
+        values: [["500 Year", [115, 115, 115, 1]], ["100 Year", [84, 83, 83, 1]], ["Floodway", [28, 28, 28, 1]]] },
+      nameField: "FloodSumma"
     },
     {
       key: "developments", chip: "Dev", title: "Developments", short: "Development", card: "development",
@@ -793,61 +842,12 @@ window.ATLAS_CONFIG = {
         }
       },
     {
-      key: "floodplain", chip: "Flood", title: "Floodplain", short: "Floodplain", card: "floodplain",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/PASA_Atlas_Layers/FeatureServer/0",
-      visible: true, opacity: 0.68,
-      unique: { field: "FloodSumma", outline: [28, 28, 28, 0.25], width: 0.75,
-        values: [["500 Year", [115, 115, 115, 1]], ["100 Year", [84, 83, 83, 1]], ["Floodway", [28, 28, 28, 1]]] },
-      nameField: "FloodSumma"
-    },
-    {
-      key: "municipalities", chip: "City", title: "Municipalities", short: "Municipality", card: "municipality",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/PASA_Atlas_Layers/FeatureServer/1",
-      visible: true, opacity: 0.75,
-      style: { fill: [0, 0, 0, 0], outline: [153, 93, 34, 1], width: 2.752 },
-      labels: { field: "Label", minScale: 35967, color: [153, 93, 34, 1], halo: [255, 255, 255, 1], haloSize: 1.125, size: 11.25, bold: true },
-      nameField: "Label",
-      privateFields: ["Notes", "Id", "Updated"]
-    },
-    {
-      key: "planning", chip: "PU", title: "Planning units", short: "Planning unit", card: "planning",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/6",
-      visible: true, opacity: 1,
-      style: { fill: [0, 0, 0, 0], outline: [230, 0, 0, 1], width: 2.25 },
-      labels: { field: "PU", color: [255, 255, 255, 1], halo: [230, 0, 0, 1], haloSize: 1.75, size: 10, bold: true },
-      nameField: "PU", namePrefix: "Planning Unit "
-    },
-    {
-      key: "elementary", chip: "ES", title: "Elementary school zones", short: "Elementary school zone", card: "zone", level: "Elementary",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/3",
-      visible: true, opacity: 1,
-      style: { fill: [247, 252, 182, 0], outline: [0, 0, 0, 1], width: 3 },
-      labels: { field: "ESAZ_2526", suffix: " ES", minScale: 68696, color: [28, 28, 28, 1], halo: [255, 255, 255, 1], haloSize: 2.25, size: 10.5, bold: true },
-      nameField: "ESAZ_2526", nameSuffix: " Elementary", currentField: "geoEE5", prefix: "totEE5"
-    },
-    {
-      key: "middle", chip: "MS", title: "Middle school zones", short: "Middle school zone", card: "zone", level: "Middle School",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/4",
-      visible: true, opacity: 1,
-      style: { fill: [247, 252, 182, 0], outline: [2, 82, 201, 1], width: 4.5 },
-      labels: { field: "MSAZ_2526", suffix: " MS", minScale: 72334, color: [28, 28, 28, 1], halo: [255, 255, 255, 1], haloSize: 2.25, size: 10.5, bold: true },
-      nameField: "MSAZ_2526", nameSuffix: " Middle School", currentField: "geo68", prefix: "tot68"
-    },
-    {
-      key: "high", chip: "HS", title: "High school zones", short: "High school zone", card: "zone", level: "High School",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/5",
-      visible: true, opacity: 1,
-      style: { fill: [0, 0, 0, 0], outline: [118, 14, 156, 1], width: 4.5 },
-      nameField: "HSAZ_2526", nameSuffix: " High School", currentField: "geo912", prefix: "tot912"
-    },
-    {
-      key: "district", chip: "District", noSelect: true, title: "District boundary", short: "District", card: "district",
-      url: "https://services8.arcgis.com/dRr2IyKONDHB1yz8/arcgis/rest/services/Atlas_Pro_Demo_Map_WFL1/FeatureServer/7",
-      visible: true, opacity: 1,
-      style: { fill: [0, 0, 0, 0], outline: [255, 255, 0, 1], width: 5.003 },
-      nameField: "NAME",
-      displayName: "Sample ISD", // sample data: show a generic name
-      replaceText: { "College Station": "Sample" }
+      key: "parcels", chip: "Parcel", title: "Parcels", short: "Parcel", card: "parcel",
+      url: "https://gis.cstx.gov/csgis/rest/services/IT_GIS/CollegeStationInteractiveMap/MapServer/16",
+      visible: true, opacity: 0.95, minScale: 15000,
+      style: { fill: [130, 130, 130, 0], outline: [255, 255, 255, 1], width: 0.563 },
+      labels: { field: "prop_id_text", color: [230, 0, 0, 1], halo: [255, 255, 255, 1], haloSize: 1, size: 10, bold: true },
+      nameField: "PROP_ID", namePrefix: "Parcel "
     }
   ]
 };
@@ -1059,6 +1059,26 @@ require([
   const hiGL = new GraphicsLayer({ title: "Highlight", listMode: "hide" });
   const pinGL = new GraphicsLayer({ title: "Pin", listMode: "hide" });
   const map = new EsriMap({ basemap: C.basemap || "hybrid", layers: LAY.slice().reverse().map((L) => L.layer).concat([hiGL, pinGL]) });
+
+  // The "hybrid" (and some other) basemaps are built from a base imagery layer plus a
+  // separate reference layer (roads, place labels, admin lines) that ArcGIS always draws
+  // above every operational layer, by design, so labels stay legible. That reference
+  // layer's own linework was sitting directly on top of our zone/PU outlines. Pull it out
+  // of the basemap and re-insert it below our own layers, so our symbology draws over it
+  // instead of under it. Re-run whenever the basemap changes.
+  function deferReferenceLayer() {
+    const bm = map.basemap;
+    if (!bm) return;
+    bm.load().then(() => {
+      if (map.basemap !== bm || !bm.referenceLayers || !bm.referenceLayers.length) return;
+      const moved = bm.referenceLayers.removeAll();
+      const beforeLayer = LAY[LAY.length - 1] && LAY[LAY.length - 1].layer;
+      const beforeIndex = beforeLayer ? map.layers.indexOf(beforeLayer) : 0;
+      moved.forEach((lyr, i) => map.add(lyr, beforeIndex + i));
+    }).catch(() => {});
+  }
+  deferReferenceLayer();
+  reactiveUtils.watch(() => map.basemap, deferReferenceLayer);
 
   const startExtent = C.initialExtent ? new Extent(C.initialExtent) : null;
   const view = new MapView({
